@@ -180,7 +180,6 @@ export default function Admin() {
     }
 
     const imageUpload = async (files, type) => {
-        console.log(files, type);
         if (!files) return;
 
         if (!Array.isArray(files)) {

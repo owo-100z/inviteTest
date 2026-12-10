@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect } from "react";
 
 /**
  * props:
@@ -9,7 +9,6 @@ import React, { useState, useRef, useEffect } from "react";
  * - searchable: boolean (default true)
  */
 export default function BankSelectSearchable({
-//   banks = [],
   value = "",
   onChange = () => {},
   placeholder = "은행선택",

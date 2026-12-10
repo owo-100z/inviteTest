@@ -1,4 +1,4 @@
-import React, { useRef, useState, useEffect } from "react";
+import { useRef, useState, useEffect } from "react";
 
 export default function Box({ children, idx = 0, title, className="", id }) {
     const boxRef = useRef(null);

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { MdArrowLeft, MdArrowRight } from "react-icons/md";
 import Gallery_P from './Gallery_P';
 

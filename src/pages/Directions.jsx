@@ -1,4 +1,3 @@
-import React, { useState, useEffect } from 'react';
 import { FaCar, FaBus, FaTrain } from "react-icons/fa";
 
 const colorClasses = {

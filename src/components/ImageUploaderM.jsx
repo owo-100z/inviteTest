@@ -1,8 +1,8 @@
-import React, { use, useEffect, useRef, useState } from "react";
-import imageCompression from "browser-image-compression";
+import { useEffect, useRef, useState } from "react";
 
 import ImageCropModal from "./ImageCropModal";
 import { getCroppedImage } from "./cropImage.js";
+import { makeThumbnail, openImagePreview } from "@/common/js/imageUtils";
 
 export default function ImageUploaderM({ label, onChangeFiles, initImages = [], limit = 0, onDeleteImage, type, crop = false }) {
   const [files, setFiles] = useState([]);
@@ -64,21 +64,12 @@ export default function ImageUploaderM({ label, onChangeFiles, initImages = [], 
   };
 
   // 이미지 preview 만들기
-  const makePreviews = async (file, uploadingFiles) => {
-    const thumb = await imageCompression(file, {
-      maxWidthOrHeight: 300,
-      initialQuality: 0.7,
-      useWebWorker: true,
-    })
+  const makePreviews = async (file, uploadingCount) => {
+    const thumb = await makeThumbnail(file);
 
-    const thumbURL = URL.createObjectURL(thumb);
+    setUploadProgress((prev) => prev + (100 / uploadingCount));
 
-    setUploadProgress((prev) => prev + (100 / uploadingFiles));
-
-    return {
-      origin: file,
-      thumbURL: thumbURL
-    }
+    return thumb;
   }
 
   const handleFileSelect = (e) => {
@@ -198,16 +189,6 @@ export default function ImageUploaderM({ label, onChangeFiles, initImages = [], 
     if (onChangeFiles) onChangeFiles([], type);
   };
 
-  const imagePreview = (src) => {
-    const imgURL = typeof src === 'string' ? src : URL.createObjectURL(src);
-    pop_open(
-      <div className="p-4 justify-center flex">
-        <img src={imgURL} className="max-w-full max-h-[80vh]" alt="" />
-      </div>,
-      "이미지 미리보기", false
-    );
-  }
-
   return (
     <>
       {currentCrop && (
@@ -284,7 +265,7 @@ export default function ImageUploaderM({ label, onChangeFiles, initImages = [], 
                   className="w-full object-cover rounded-md border cursor-pointer"
                   onClick={(e) => {
                     e.stopPropagation();
-                    imagePreview(src.origin);
+                    openImagePreview(src.origin);
                   }}
                   alt=""
                 />

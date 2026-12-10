@@ -3,7 +3,6 @@ const apiBaseUrl = 'https://brjw.kro.kr/api';
 import holidayKR from "holiday-kr";
 import holidays from '@/assets/holidays.json'
 
-import React from "react";
 import ReactDOM from "react-dom/client";
 import Popup from "@/components/Popup";
 
