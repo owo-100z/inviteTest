@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { IoIosCall, IoMdCopy } from "react-icons/io";
 
 export default function Location({ wedding_data }) {

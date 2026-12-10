@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 
 import Message_P1 from './Message_P1';
 import Message_P2 from './Message_P2';

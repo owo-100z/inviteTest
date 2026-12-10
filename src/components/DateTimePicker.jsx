@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { FaCalendarAlt, FaClock } from "react-icons/fa";
 
 export default function DateTimePicker({ initialValue, onChange, showTime = true }) {
@@ -68,7 +68,6 @@ export default function DateTimePicker({ initialValue, onChange, showTime = true
   }
 
   const days = getDaysInMonth(currentMonth);
-  const monthName = currentMonth.format("MMMM");
 
   // ✅ 시간 리스트 (30분 단위)
   const times = [];

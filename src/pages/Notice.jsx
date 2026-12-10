@@ -1,5 +1,5 @@
 import Container from "@/components/Container"
-import React, { act, useState } from "react";
+import React, { useState } from "react";
 
 export default function Notice({ wedding_data }) {
     // const title = "안내사항"

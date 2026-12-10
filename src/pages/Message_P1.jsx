@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState } from 'react';
 
 export default function Message_P1({ onSave = ()=>{} }) {
     const [inputVisit, setInputVisit] = useState({ nm: "", pw: "", msg: "" });

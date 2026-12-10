@@ -1,8 +1,8 @@
-import React, { useEffect, useRef, useState } from "react";
-import imageCompression from "browser-image-compression";
+import { useEffect, useRef, useState } from "react";
 
 import ImageCropModal from "./ImageCropModal";
 import { getCroppedImage } from "./cropImage.js";
+import { makeThumbnail, openImagePreview } from "@/common/js/imageUtils";
 
 export default function ImageUploaderSingle({ label, onChangeFile, initImage = null, onDeleteImage, type, crop = false }) {
   const [file, setFile] = useState(null); // 단일 파일
@@ -35,18 +35,7 @@ export default function ImageUploaderSingle({ label, onChangeFile, initImage = n
 
   // 이미지 preview 만들기
   const makePreviews = async (file) => {
-    const thumb = await imageCompression(file, {
-      maxWidthOrHeight: 300,
-      initialQuality: 0.7,
-      useWebWorker: true,
-    })
-
-    const thumbURL = URL.createObjectURL(thumb);
-
-    return {
-      origin: file,
-      thumbURL: thumbURL
-    }
+    return await makeThumbnail(file);
   }
 
   const handleFileSelect = (e) => {
@@ -96,16 +85,6 @@ export default function ImageUploaderSingle({ label, onChangeFile, initImage = n
       onDeleteImage(preview, type);
     }
   };
-
-  const imagePreview = (src) => {
-    const imgURL = typeof src === 'string' ? src : URL.createObjectURL(src);
-    pop_open(
-      <div className="p-4 justify-center flex">
-        <img src={imgURL} className="max-w-full max-h-[80vh]" alt="" />
-      </div>,
-      "이미지 미리보기", false
-    );
-  }
 
   return (
     <>
@@ -159,7 +138,7 @@ export default function ImageUploaderSingle({ label, onChangeFile, initImage = n
                       decoding="async"
                       onClick={(e) => {
                           e.stopPropagation();
-                          imagePreview(preview.origin);
+                          openImagePreview(preview.origin);
                       }}
                       className="w-full object-cover rounded-md border cursor-pointer"
                       alt=""

@@ -1,5 +1,3 @@
-import Intro from "@/components/Intro";
-import Cover1 from "@/components/cover/Cover1";
 import Layout from "@/components/layouts/Layout";
 import Header from "@/components/layouts/Header";
 import Greetings from "@/pages/Greetings";

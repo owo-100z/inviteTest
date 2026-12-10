@@ -1,4 +1,3 @@
-import React, { useState, useEffect } from 'react';
 import Container from '@/components/Container';
 import Collapse from '@/components/Collapse';
 
@@ -51,10 +50,6 @@ export default function Account({ wedding_data }) {
     ];
 
     const notice = wedding_data?.account_anounce?.split('\n');
-
-    useEffect(() => {
-
-    }, []);
 
     return (
         <div className="px-2 text-center mb-14">

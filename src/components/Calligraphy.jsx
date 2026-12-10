@@ -1,7 +1,7 @@
 import { FONT_MATRIX } from "@/common/js/fontMatrix";
 import { Manuscript } from "khoshnus"
 import 'khoshnus/style.css'
-import React, { useState, useEffect } from 'react';
+import { useEffect } from 'react';
 
 export default function Calligraphy({ id = "test", str = "sample", color = "#d1177dff", font = "Parisienne", fontSize = 15, speed = 150, delay = 0, className = "", width = 100, height = 30 }) {
     useEffect(() => {

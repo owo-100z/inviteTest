@@ -1,8 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import { useState } from 'react';
 
 export default function Message_P1({ visits = [], onSave = ()=>{}, onDelete = ()=>{} }) {
     const [inputVisit, setInputVisit] = useState({ nm: "", pw: "", msg: "" });
-    const [mode, setMode] = useState('view');
 
     const pop = (type, idx) => {
         if ('mod|del'.indexOf(type) < 0) return;

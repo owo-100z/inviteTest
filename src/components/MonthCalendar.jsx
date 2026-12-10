@@ -1,4 +1,3 @@
-import React, { useState, useEffect } from 'react';
 import HeartBadge from '@/components/HeartBadge'
 
 export default function MonthCalendar({ dDay }) {

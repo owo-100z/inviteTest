@@ -13,7 +13,9 @@ declare global {
   const dayjsSetup: typeof import('./common/js/dayjs-setup.js').default
   const forwardRef: typeof import('react').forwardRef
   const lazy: typeof import('react').lazy
+  const makeThumbnail: typeof import('./common/js/imageUtils.jsx').makeThumbnail
   const memo: typeof import('react').memo
+  const openImagePreview: typeof import('./common/js/imageUtils.jsx').openImagePreview
   const pop_close: typeof import('./common/js/common.jsx').pop_close
   const pop_open: typeof import('./common/js/common.jsx').pop_open
   const startTransition: typeof import('react').startTransition

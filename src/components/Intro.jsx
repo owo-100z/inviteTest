@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import Calligraphy from "@/components/Calligraphy";
 
 const str = ["We are getting","married!"];
